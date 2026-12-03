@@ -41,7 +41,7 @@ This repository documents the work behind the report: the data sources, the land
 
 ## 2\. Workflow
 
-!\[Analysis workflow](images/workflow.jpg)
+![Analysis workflow](images/workflow.jpg)
 
 1. Download the Landsat 9 scenes, the URA subzone and land use layers, and the SingStat population and HES tables.
 2. Reproject all layers to SVY21 (EPSG:3414) and clip the rasters to Singapore (QGIS).
@@ -99,7 +99,7 @@ In the final equation, λ = 10.895 µm (the Band 10 effective wavelength) and ρ
 
 ## 4\. Validation against the official product
 
-!\[Derived LST against official Level-2 surface temperature](images/validation\_scatter.png)
+![Derived LST against official Level-2 surface temperature](images/validation\_scatter.png)
 
 Mean derived LST against mean official Collection 2 surface temperature, for subzones with at least 20 valid official pixels (Pearson's r = 0.94, n = 214). The official product reads 10.8°C higher on average because it includes atmospheric correction. The strong correlation shows that the ranking of subzones, which all the thresholds rely on, is preserved. Official values were converted as ST\_B10 × 0.00341802 + 149 − 273.15.
 
@@ -109,7 +109,7 @@ The official product was not used for the main analysis because it had permanent
 
 ## 5\. Distribution of subzone temperature
 
-!\[Histogram of mean subzone LST](images/lst\_histogram.png)
+![Histogram of mean subzone LST](images/lst\_histogram.png)
 
 Mean residential daytime surface temperature across 217 subzones. Mean 29.42°C, median 29.50°C, standard deviation 0.87°C, range 26.4 to 31.2°C. For reference, the hottest fifth threshold is 30.13°C and the hottest tenth is 30.52°C.
 
@@ -138,7 +138,7 @@ Mean residential daytime surface temperature across 217 subzones. Mean 29.42°C,
 |z-value|10.21|
 |Pseudo p-value (999 permutations)|0.001|
 
-!\[Moran's I scatter plot](images/moran\_scatter.png)
+![Moran's I scatter plot](images/moran\_scatter.png)
 
 **Local Moran's I cluster counts at three significance levels (99,999 permutations)**
 
@@ -150,7 +150,7 @@ Mean residential daytime surface temperature across 217 subzones. Mean 29.42°C,
 |High-Low|4|1|0|
 |Not significant|145|180|206|
 
-!\[LISA significance map](images/lisa\_significance.png)
+![LISA significance map](images/lisa\_significance.png)
 
 The report maps the false discovery rate result (Benjamini and Hochberg, 1995). It balances the risk of false positives across 217 local tests without being as strict as the Bonferroni bound.
 
