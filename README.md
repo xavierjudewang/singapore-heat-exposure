@@ -41,7 +41,7 @@ This repository documents the work behind the report: the data sources, the land
 
 ## 2\. Workflow
 
-!\[Analysis workflow](images/workflow.png)
+!\[Analysis workflow](images/workflow.jpg)
 
 1. Download the Landsat 9 scenes, the URA subzone and land use layers, and the SingStat population and HES tables.
 2. Reproject all layers to SVY21 (EPSG:3414) and clip the rasters to Singapore (QGIS).
