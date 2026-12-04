@@ -25,8 +25,6 @@ This repository contains the supplementary data. methods and statistical outputs
 9. Software
 10. References
 
-\---
-
 ## 1\. Data sources
 
 |Dataset|Provider|Date|Unit or resolution|Used for|
@@ -37,8 +35,6 @@ This repository contains the supplementary data. methods and statistical outputs
 |Master Plan 2019 Land Use|Urban Redevelopment Authority, via data.gov.sg|2019|Land parcels|Residential mask|
 |Singapore residents by planning area/subzone, age group, sex and type of dwelling|Department of Statistics Singapore|June 2024|Subzone|Population by dwelling type and age|
 |Report on the Household Expenditure Survey 2023|Department of Statistics Singapore|2024|National, by dwelling type|Air-conditioner ownership rates|
-
-\---
 
 ## 2\. Workflow
 
@@ -55,8 +51,6 @@ This repository contains the supplementary data. methods and statistical outputs
 9. Run Spearman correlations and Mann-Whitney U tests (SPSS v31, Section 7).
 10. Run global Moran's I and LISA (GeoDa 1.22, Section 6).
 11. Produce maps (QGIS print layouts and 3D view), charts (Excel) and tables.
-
-\---
 
 ## 3\. Land surface temperature derivation
 
@@ -96,8 +90,6 @@ In the final equation, λ = 10.895 µm (the Band 10 effective wavelength) and ρ
 |LST, clear-sky pixels|21.5 to 35.7°C|
 |LST, subzone means (n = 217)|26.4 to 31.2°C; mean 29.4°C; SD 0.87°C|
 
-\---
-
 ## 4\. Validation against the official product
 
 ![Derived LST against official Level-2 surface temperature](images/validation\_scatter.png)
@@ -106,15 +98,11 @@ Mean derived LST against mean official Collection 2 surface temperature, for sub
 
 I initially considered using the official surface temperature product for the main analysis, however, the permanent data gaps over northern Singapore meant that some subzones could not be included consistently. Therefore, I used the LST values derived from the Level-1 imagery instead.
 
-\---
-
 ## 5\. Distribution of subzone temperature
 
 ![Histogram of mean subzone LST](images/lst\_histogram.png)
 
 Across the 217 subzones included in the analysis, mean daytime residential LST was 29.42°C, with a median of 29.50°C. Temperatures ranged from 26.4°C to 31.2°C, with a standard deviation of 0.87°C. The relatively narrow spread suggests that differences between subzones are not especially large in absolute terms, although the upper end of the distribution still identifies areas experiencing comparatively higher surface temperatures. The 80th and 90th percentile thresholds were 30.13°C and 30.52°C respectively.
-
-\---
 
 ## 6\. Spatial autocorrelation
 
@@ -154,8 +142,6 @@ Across the 217 subzones included in the analysis, mean daytime residential LST w
 ![LISA significance map](images/lisa\_significance.png)
 
 The maps in the report use the false discovery rate (FDR) results, following the Benjamini and Hochberg (1995) procedure. This was selected because the analysis involves 217 local tests, and the FDR approach provides a way to account for multiple comparisons while retaining more statistically significant clusters than the stricter Bonferroni correction.
-
-\---
 
 ## 7\. Statistical tests
 
@@ -198,8 +184,6 @@ Ownership rates used: 1 and 2-room HDB 32.6%; 3-room 70.4%; 4-room 82.3%; 5-room
 
 The air-conditioning access figures should be interpreted as estimates rather than actual household-level measurements. National ownership rates for each dwelling type were applied to the population distribution within each subzone. This provides a way to estimate differences in access across areas, but it assumes that ownership patterns within each dwelling type are broadly similar across Singapore. Actual ownership may differ between neighbourhoods.
 
-\---
-
 ## 8\. Limitations
 
 There are several limitations to consider when interpreting the results.
@@ -211,8 +195,6 @@ There are several limitations to consider when interpreting the results.
 
 These limitations should be considered when interpreting the relationships between temperature, housing characteristics and estimated cooling access.
 
-\---
-
 ## 9\. Software
 
 |Software|Version|Used for|
@@ -221,8 +203,6 @@ These limitations should be considered when interpreting the relationships betwe
 |Microsoft Excel|365|Thresholds, exposure ratios, population-weighted means and charts|
 |IBM SPSS Statistics|31|Spearman correlations and Mann-Whitney U tests|
 |GeoDa|1.22.1|Spatial weights, global Moran's I and LISA|
-
-\---
 
 ## 10\. References
 
