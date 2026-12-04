@@ -8,7 +8,7 @@ Supplementary material for *Who Feels the Heat? Heat, Housing and the Ability to
 
 
 
-This repository documents the work behind the report: the data sources, the land surface temperature (LST) derivation, a validation check, the spread of subzone temperatures and the outputs from GeoDa and SPSS. The report reads on its own. This page is here for anyone who wants to check or repeat the analysis.
+This repository contains the supplementary data. methods and statistical outputs used in the report _Who Feels the Heat? Heat, Housing and the Ability to Cool Down in Singapore._ It documents how land surface temperature was derived, how the results were checked against the official Landsat product, and how the spatial and statistical analysis were carried out. The materials are provided to make the analysis and its key decisions easier to follow and reproduce. 
 
 
 
@@ -21,8 +21,9 @@ This repository documents the work behind the report: the data sources, the land
 5. Distribution of subzone temperature
 6. Spatial autocorrelation
 7. Statistical tests
-8. Software
-9. References
+8. Limitations
+9. Software
+10. References
 
 \---
 
@@ -49,7 +50,7 @@ This repository documents the work behind the report: the data sources, the land
 4. Build a clear-sky mask from QA\_PIXEL and apply it to both LST and NDVI.
 5. Intersect subzones with residential land use (dasymetric mask).
 6. Run zonal statistics for mean LST, mean NDVI and clear-pixel count in each subzone, then validate against the official product (Section 4).
-7. Join population and estimated air-conditioning access, then keep subzones with at least 500 residents and 20 clear pixels. This leaves 217 subzones holding 99.85% of residents.
+7. Population and estimated air-conditioning access were then joined to the subzone data. Subzones with fewer than 500 residents or fewer than 20 clear-sky pixels were excluded to reduce the influence of areas with limited population or insufficient temperature observations. This left 217 subzones, covering 99.85% of Singapore's resident population.
 8. Set heat thresholds (80th and 90th percentiles, and mean + 1 SD), then calculate exposure ratios and population-weighted means (Excel).
 9. Run Spearman correlations and Mann-Whitney U tests (SPSS v31, Section 7).
 10. Run global Moran's I and LISA (GeoDa 1.22, Section 6).
@@ -59,7 +60,7 @@ This repository documents the work behind the report: the data sources, the land
 
 ## 3\. Land surface temperature derivation
 
-All calculations were run in the QGIS Raster Calculator at 30 m on a 1,792 by 1,152 pixel grid (EPSG:3414), following Avdan and Jovanovska (2016).
+The LST calculation was carried out in QGIS using the Raster Calculator. The imagery was processed at 30 m resolution on a 1,792 x 1,152 pixel grid, using the SVY21 coordinate reference system (EPSG:3414). The calculation follows the method described by Avdan and Jovanovska (2016)
 
 **Band 10 constants from the Level-1 metadata (MTL) file**
 
@@ -101,9 +102,9 @@ In the final equation, λ = 10.895 µm (the Band 10 effective wavelength) and ρ
 
 ![Derived LST against official Level-2 surface temperature](images/validation\_scatter.png)
 
-Mean derived LST against mean official Collection 2 surface temperature, for subzones with at least 20 valid official pixels (Pearson's r = 0.94, n = 214). The official product reads 10.8°C higher on average because it includes atmospheric correction. The strong correlation shows that the ranking of subzones, which all the thresholds rely on, is preserved. Official values were converted as ST\_B10 × 0.00341802 + 149 − 273.15.
+Mean derived LST against mean official Collection 2 surface temperature, for subzones with at least 20 valid official pixels (Pearson's r = 0.94, n = 214). The official product reads 10.8°C higher on average because it includes atmospheric correction. The derived and official LST values were strongly correlated (r = 0.94), suggesting that the two methods produce a broadly similar patterns across subzones. Although the absolute temperatures differ, the high correlation provides some confidence in using the derived values to compare relative temperature differences between subzones. Official values were converted as ST\_B10 × 0.00341802 + 149 − 273.15.
 
-The official product was not used for the main analysis because it had permanent gaps over northern Singapore.
+I initially considered using the official surface temperature product for the main analysis, however, the permanent data gaps over northern Singapore meant that some subzones could not be included consistently. Therefore, I used the LST values derived from the Level-1 imagery instead.
 
 \---
 
@@ -111,7 +112,7 @@ The official product was not used for the main analysis because it had permanent
 
 ![Histogram of mean subzone LST](images/lst\_histogram.png)
 
-Mean residential daytime surface temperature across 217 subzones. Mean 29.42°C, median 29.50°C, standard deviation 0.87°C, range 26.4 to 31.2°C. For reference, the hottest fifth threshold is 30.13°C and the hottest tenth is 30.52°C.
+Across the 217 subzones included in the analysis, mean daytime residential LST was 29.42°C, with a median of 29.50°C. Temperatures ranged from 26.4°C to 31.2°C, with a standard deviation of 0.87°C. The relatively narrow spread suggests that differences between subzones are not especially large in absolute terms, although the upper end of the distribution still identifies areas experiencing comparatively higher surface temperatures. The 80th and 90th percentile thresholds were 30.13°C and 30.52°C respectively.
 
 \---
 
@@ -152,13 +153,13 @@ Mean residential daytime surface temperature across 217 subzones. Mean 29.42°C,
 
 ![LISA significance map](images/lisa\_significance.png)
 
-The report maps the false discovery rate result (Benjamini and Hochberg, 1995). It balances the risk of false positives across 217 local tests without being as strict as the Bonferroni bound.
+The maps in the report use the false discovery rate (FDR) results, following the Benjamini and Hochberg (1995) procedure. This was selected because the analysis involves 217 local tests, and the FDR approach provides a way to account for multiple comparisons while retaining more statistically significant clusters than the stricter Bonferroni correction.
 
 \---
 
 ## 7\. Statistical tests
 
-Non-parametric tests were used because the variables were not normally distributed. All tests are two-tailed.
+Non-parametric tests were used for the analysis because the variables did not meet the assumption of normality. Spearman's rank correlation was used to examine relationships between variables, while the Mann-Whitney U test was used to compare differences between groups. All tests were conducted using a two-tailed significance test.
 
 **Spearman's rank correlations (n = 217)**
 
@@ -195,9 +196,24 @@ AC access (%) = Σ (residents in each dwelling type × ownership rate for that t
 
 Ownership rates used: 1 and 2-room HDB 32.6%; 3-room 70.4%; 4-room 82.3%; 5-room and executive 89.4%; HUDC 89.4%; condominiums and other apartments 97.8%; landed 98.5%; other dwellings 81.9% (national average). Subzone values ranged from 47.0% to 98.5%.
 
+The air-conditioning access figures should be interpreted as estimates rather than actual household-level measurements. National ownership rates for each dwelling type were applied to the population distribution within each subzone. This provides a way to estimate differences in access across areas, but it assumes that ownership patterns within each dwelling type are broadly similar across Singapore. Actual ownership may differ between neighbourhoods.
+
 \---
 
-## 8\. Software
+## 8\. Limitations
+
+There are several limitations to consider when interpreting the results.
+
+* Satellite observation: The LST analysis is based on a single Landsat 9 acquisition from 13 March 2024. It represents surface temperatures under the conditions observed on that date and should not be treated as a measure of year-round heat exposure.
+* Cloud cover: Cloud masking reduced the number of usable pixels in some subzones. The minimum clear-pixel threshold was applied to reduce the influence of areas with limited observations, but some spatial variation in data availability remains.
+* Air-conditioning access: Access was estimated using national ownership rates by dwelling type rather than direct household-level data. The estimates may therefore not reflect differences in ownership between individual neighbourhoods.
+* Surface temperature: Land surface temperature is not the same as the air temperature experienced by residents. It provides an indication of surface heating but does not directly measure indoor temperatures or personal thermal comfort.
+
+These limitations should be considered when interpreting the relationships between temperature, housing characteristics and estimated cooling access.
+
+\---
+
+## 9\. Software
 
 |Software|Version|Used for|
 |-|-|-|
@@ -208,7 +224,7 @@ Ownership rates used: 1 and 2-room HDB 32.6%; 3-room 70.4%; 4-room 82.3%; 5-room
 
 \---
 
-## 9\. References
+## 10\. References
 
 Anselin, L. (1995) ‘Local Indicators of Spatial Association—LISA’, Geographical Analysis, 27(2), pp. 93-115. doi:10.1111/j.1538-4632.1995.tb00338.x.
 
@@ -227,6 +243,3 @@ U.S. Geological Survey (2024) Landsat 9 OLI/TIRS Collection 2 Level-1 and Level-
 Urban Redevelopment Authority (2019a) Master Plan 2019 Subzone Boundary (No Sea). Singapore: URA, via data.gov.sg Available at: https://data.gov.sg/datasets/d\_8594ae9ff96d0c708bc2af633048edfb/view (Accessed: 16 November 2026).
 
 Urban Redevelopment Authority (2019b) Master Plan 2019 Land Use layer. Singapore: URA, via data.gov.sg Available at: https://data.gov.sg/datasets/d\_90d86daa5bfaa371668b84fa5f01424f/view (Accessed: 16 November 2026).
-
-
-
