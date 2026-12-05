@@ -54,7 +54,7 @@ This repository contains the supplementary data. methods and statistical outputs
 
 ## 3\. Land surface temperature derivation
 
-The LST calculation was carried out in QGIS using the Raster Calculator. The imagery was processed at 30 m resolution on a 1,792 x 1,152 pixel grid, using the SVY21 coordinate reference system (EPSG:3414). The calculation follows the method described by Avdan and Jovanovska (2016)
+The LST calculation was carried out in QGIS using the Raster Calculator. The imagery was processed at 30 m resolution on a 1,792 x 1,152 pixel grid, using the SVY21 coordinate reference system (EPSG:3414). The calculation follows the method described by Avdan and Jovanovska (2016).
 
 **Band 10 constants from the Level-1 metadata (MTL) file**
 
